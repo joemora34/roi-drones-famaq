@@ -151,7 +151,7 @@ legend{font-size:13px;font-weight:650;color:var(--acc);padding:0 0 6px}
 .f.big input[type=range]{margin:0;height:20px}
 #simple{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;margin-top:12px}
 #simple .f.big:last-child:nth-child(odd){grid-column:1/-1}
-.below{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.below{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
 .below .bx{border:1px solid var(--line2);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
 .below .bx h3{font-size:17px}.below .summary{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:0}
 #precise .precise{margin:0;padding:0;border:0;background:none;flex-direction:column;align-items:flex-start}
@@ -502,6 +502,9 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
 .idle,.idle *,.idle *::before,.idle *::after{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .cgal figure{content-visibility:auto;contain-intrinsic-size:auto 420px}
+.lines span small{display:block;font-size:12px;color:var(--mute);font-weight:400;margin-top:1px}
+.moddat{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.moddat b{font-size:14.5px}.moddat .note{margin:4px 0 0;font-size:13px}.moddat .btn{flex:none}
+@media(max-width:600px){.moddat{flex-direction:column;align-items:stretch}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');const h=t.tHead&&t.tHead.rows[0];c.dataset.l=h&&h.cells[i]?h.cells[i].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -577,18 +580,16 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
     <div class="seg" role="group" aria-label="Tipo de uso"><button id="mP" data-mode="productor">Cultivos propios</button><button id="mS" data-mode="servicio">Dar servicio</button></div></header>
    <div class="sect dronbar" id="s-dron"><div class="dbh"><h3>Escoge tu dron</h3><div class="actions"><button class="btn ghost" data-open="mRec">¿Cuál me conviene?</button><button class="link" id="specBtn"></button></div></div><div class="models" id="models"></div></div>
    <div class="calc">
-    <div class="panel inp" id="s-op"><div class="ph2"><h3>Tus datos</h3><span class="note">Cambia los números y el resultado se actualiza al momento</span></div><div id="simple"></div></div>
+    <div class="panel inp" id="s-op"><div class="ph2"><h3>Tus datos</h3><span class="note">Cambia cualquier número y el resultado se actualiza al momento</span></div><div id="simple"></div><div class="moddat" id="s-eq"><div><b>Precio del equipo y otros gastos</b><p class="note" id="eqSum"></p></div><button class="btn ghost" data-open="mEq">Modificar datos</button></div></div>
     <aside class="panel res" aria-live="polite">
      <div class="k" id="rKick"></div>
      <div class="big"><b id="bigN">0</b><span id="bigU"></span></div>
      <p class="when" id="bigWhen"></p>
-     <p class="say" id="say"></p>
      <div class="lines" id="kpis"></div>
      <div id="splitBox"></div>
      <div class="meter"><i id="meter"></i></div>
      <p class="note" id="meterTxt" style="margin-top:8px"></p>
      <button class="btn qbtn" data-quote="">Imprimir cotización</button>
-     <div class="yrs" id="yrStrip"></div>
      <div id="alertBox"></div>
     </aside>
    </div>
@@ -596,16 +597,14 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
    <div class="wide" id="s-money">
     <div class="ph2"><h3>Ingresos y pagos</h3><span class="note">Con los datos de arriba. Se actualiza al momento.</span></div>
     <div class="scroll"><table class="mt" id="moneyT"></table></div>
-    <div class="ph2" style="margin-top:26px"><h3>Semana por semana · primer año</h3><span class="note" id="wkNote"></span></div>
-    <div class="scroll"><table class="mt wk" id="weekT"></table></div>
+    <div class="actions" style="margin-top:16px"><button class="btn ghost" data-open="mWeek">Ver ingresos y pagos semana por semana</button><span class="note" id="wkNote" style="margin:0"></span></div>
    </div>
    <div class="wide" id="s-chart"><div class="ph2"><h3 id="chT">Tu dinero año con año</h3><span class="note" id="chS"></span></div>
     <div class="fig"><svg id="chart" role="img" aria-label="Dinero acumulado por año"></svg></div>
     <p class="note" id="rFoot"></p>
    </div>
    <div class="below">
-    <div class="bx eqs" id="s-eq"><h3>Equipo, baterías y gastos</h3><div class="summary"><p class="note" id="eqSum" style="margin:0"></p><button class="btn ghost" data-open="mEq">Abrir la tabla</button></div></div>
-    <div class="bx" id="finBox"><h3>Forma de pago</h3><div class="segp"><button data-fin="0">De contado</button><button data-fin="1">Con crédito</button></div><div id="finF"></div><div class="lines" id="finSum"></div></div>
+    <div class="bx" id="finBox"><h3>Forma de pago</h3><div class="segp"><button data-fin="0">De contado</button><button data-fin="1">Con crédito</button></div><div id="finF"></div><div class="lines" id="finSum"></div><button class="btn ghost" id="amBtn" data-open="mAmort" style="align-self:flex-start">Ver tabla de amortización</button></div>
     <div class="bx" id="precise"></div>
    </div>
    <details class="sect more" id="riskBox" style="padding:18px 0"><summary>¿Y si las cosas salen peor? Ver 5,000 escenarios</summary><div class="rk2" id="risk"></div></details>
@@ -695,6 +694,8 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
  <p class="note">Precios estimados; ponle los de tu cotización. Todo se recalcula al momento.</p><div id="adv"></div>
  <div class="actions"><button class="link" id="reset">Volver a valores de fábrica</button><span class="note" style="align-self:center">Moneda:</span><button class="link" data-cur="MXN">Pesos</button><button class="link" data-cur="USD">Dólares</button></div></div></div>
 <div class="modal" id="mRec" role="dialog" aria-modal="true" aria-labelledby="mRecT"><div class="glass" style="width:min(1220px,100%)"><div class="mh"><div><div class="eyebrow" id="mRecE"></div><h2 id="mRecT">¿Cuál dron me conviene?</h2></div><button class="x" data-close aria-label="Cerrar">×</button></div><div id="recBody"></div></div></div>
+<div class="modal" id="mWeek" role="dialog" aria-modal="true" aria-labelledby="mWeekT"><div class="glass" style="width:min(1100px,100%)"><div class="mh"><div><div class="eyebrow">Primer año</div><h2 id="mWeekT">Ingresos y pagos semana por semana</h2></div><button class="x" data-close aria-label="Cerrar">×</button></div><p class="note" id="wkNote2" style="margin:0 0 12px"></p><div class="scroll"><table class="mt wk" id="weekT"></table></div></div></div>
+<div class="modal" id="mAmort" role="dialog" aria-modal="true" aria-labelledby="mAmortT"><div class="glass" style="width:min(760px,100%)"><div class="mh"><div><div class="eyebrow" id="amE"></div><h2 id="mAmortT">Tabla de amortización</h2></div><button class="x" data-close aria-label="Cerrar">×</button></div><p class="note" style="margin:0 0 12px">Cada pago mensual se divide en intereses y en abono al crédito. El saldo es lo que falta por pagar después de cada mes.</p><div class="scroll"><table class="mt" id="amT"></table></div></div></div>
 <div class="modal" id="mQuote" role="dialog" aria-modal="true" aria-labelledby="mQuoteT"><div class="glass" style="width:min(900px,100%)"><div class="mh noprint"><div><div class="eyebrow">Para imprimir o guardar en PDF</div><h2 id="mQuoteT">Cotización</h2></div><button class="x" data-close aria-label="Cerrar">×</button></div>
  <div class="qform noprint"><label>IVA<select data-q="iva"><option value="inc">Los precios ya incluyen IVA</option><option value="add">Sumar 16% de IVA</option></select></label><label>Vigencia<select data-q="vig"><option value="15">15 días</option><option value="30">30 días</option><option value="7">7 días</option></select></label></div>
  <div class="actions noprint" style="margin:14px 0 18px"><button class="btn" id="qPrint">Imprimir o guardar PDF</button><span class="note" style="margin:0">Cambia el dron, el modo o la forma de pago en la calculadora y vuelve a abrir la cotización.</span></div>
@@ -1176,17 +1177,17 @@ const F={
  ciclos:{l:'Ciclos al año',u:'ciclos',h:'Cuántas cosechas sacas al año en esa tierra.',st:1,min:1,max:4,sl:1},
  hoy:{l:'Hoy te cuesta aplicar 1 ha',u:'$/ha',h:'Lo que pagas hoy por fumigar una hectárea (sin contar producto): tractor, diésel, jornal y desgaste, o el servicio de avioneta. Referencias: $152 con tractor en cebolla, $86.58 en brócoli, 20 dólares de avioneta en la hoja del fabricante.',st:10,min:0,max:3000,money:1,sl:1},
  lha:{l:'Litros de agua por ha con dron',u:'L/ha',h:'Más litros = menos hectáreas por cada carga de batería.',st:5,min:10,max:100,sl:1},
- cobro:{l:'Cobras por hectárea',u:'$/ha',h:'El precio de tu servicio. La hoja del fabricante usa 25 dólares.',st:10,min:50,max:2000,money:1,sl:1},
+ cobro:{l:'Precio por hectárea',u:'$/ha',h:'El precio de tu servicio. La hoja del fabricante usa 25 dólares.',st:10,min:50,max:2000,money:1,sl:1},
  haH:{l:'Hectáreas por hora',u:'ha/h',h:'Lo que avanza el dron en una hora real de trabajo, contando recargas y vueltas en el rancho. Se llena con un valor de referencia para cada modelo; cámbialo por lo que tú mides.',st:.5,min:1,max:40,sl:1},
  hrs:{l:'Horas de trabajo por día',u:'h',h:'Horas que el dron vuela y aplica en un día normal.',st:.5,min:1,max:16,sl:1},
  diasSem:{l:'Días de trabajo por semana',u:'días',st:1,min:1,max:7,sl:1},
  semanas:{l:'Semanas de trabajo al año',u:'semanas',h:'Cuántas semanas del año sales a fumigar (tu temporada). El resto del año no hay ingresos, pero los pagos del crédito siguen.',st:1,min:1,max:52,sl:1},
- comi:{l:'Comisión piloto y ayudante',u:'$/ha',h:'Lo que les pagas al piloto y al ayudante por cada hectárea aplicada.',st:1,min:0,max:500,money:1,sl:1},
+ comi:{l:'Pago al piloto y ayudante',u:'$/ha',h:'Lo que les pagas al piloto y al ayudante por cada hectárea aplicada.',st:1,min:0,max:500,money:1,sl:1},
  viat:{l:'Viáticos del personal',u:'$/día',h:'Comida, hospedaje y casetas del equipo por cada día de trabajo.',st:50,min:0,max:10000,money:1,sl:1},
  genLh:{l:'Consumo del generador',u:'L/h',h:'DJI publica 500 mL por kWh en los generadores D14000iE y D8000iE, y 600 mL por kWh en el D6000i. A carga normal: unos 4.5 L/h con T70P y T100.',st:.1,min:0,max:15},
  eng:{l:'Enganche',u:'%',h:'Parte de la inversión que pagas al comprar.',st:5,min:0,max:100,sl:1},
  meses:{l:'Plazo del crédito',u:'meses',st:1,min:1,max:84,sl:1},
- tasaC:{l:'Tasa anual del crédito',u:'%',h:'Tasa de interés anual que te da la financiera. Pagos fijos cada mes.',st:.5,min:0,max:80,sl:1},
+ tasaC:{l:'Interés anual',u:'%',h:'Interés anual que cobra la financiera. Pagos fijos cada mes.',st:.5,min:0,max:80,sl:1},
  price:{l:'Precio del dron',u:'$',h:'Precio público FAMAQ, julio 2026: el dron solo, sin baterías ni generador.',st:1000,min:0,max:5e6,money:1},
  batP:{l:'Precio de cada batería',u:'$',h:'Precio público FAMAQ, julio 2026: DB2160 $58,000; DB1580 $42,000; DB1050 $24,000; DB800 $16,900.',st:500,min:0,max:5e5,money:1},
  vida:{l:'Vida útil del dron',u:'años',h:'Años en que se deprecia el equipo. La Universidad de Missouri usa 5 años o unas 3,200 ha para drones de aspersión.',st:1,min:1,max:15},
@@ -1332,7 +1333,7 @@ function field(k,mode,big){const f=F[k],v=k==='rate'?S.rate:S[mode][k],sh=+(f.mo
  ${f.sl?`<input type="range" data-k="${k}" min="${f.money?Math.round(cur(f.min)):f.min}" max="${f.money?Math.round(cur(f.max)):f.max}" step="${f.money?Math.max(+cur(f.st).toFixed(2),.01):f.st}" value="${sh}" aria-label="${f.l}">`:''}</div>`}
 
 /* ---------- índice lateral ---------- */
-const TOC={inicio:[['h-ben','Beneficios del dron']],calcular:[['s-dron','Dron'],['s-op','Tus datos'],['s-eq','Equipo y gastos'],['precise','Cálculo por cultivo'],['riskBox','Escenarios']],
+const TOC={inicio:[['h-ben','Beneficios del dron']],calcular:[['s-dron','Dron'],['s-op','Tus datos'],['precise','Cálculo por cultivo'],['riskBox','Escenarios']],
  cultivos:[['c-perfil','Perfil del cultivo'],['c-beneficio','Beneficio por hectárea'],['c-programa','Programa y calendario'],['c-datos','Datos y supuestos'],['c-comparar','Comparar cultivos']],
  drones:[['dgrid','Modelos']]};
 
@@ -1340,7 +1341,7 @@ const TOC={inicio:[['h-ben','Beneficios del dron']],calcular:[['s-dron','Dron'],
 function buildForm(){const mode=S.mode,s=S[mode];
  mP.setAttribute('aria-pressed',mode==='productor');mS.setAttribute('aria-pressed',mode==='servicio');
  cTitle.textContent=mode==='productor'?'Uso para cultivos propios':'Dar servicio de fumigación';
- cLead.textContent=mode==='productor'?'Comparamos lo que te cuesta fumigar hoy contra lo que te cuesta con tu propio dron.':'Cuánto te queda limpio por cada hectárea que cobras y en cuántos días de trabajo recuperas el equipo.';
+ cLead.textContent=mode==='productor'?'Comparamos lo que te cuesta fumigar hoy contra lo que te cuesta con tu propio dron.':'Cuánto ganas por cada hectárea que fumigas y en cuántos días de trabajo recuperas el equipo.';
  models.innerHTML=M.map(m=>`<button data-model="${m.id}" aria-pressed="${s.model===m.id}">${IMG[m.id]?`<img src="${IMG[m.id]}" alt="">`:''}<b>${m.id}</b><small>${m.tank} L</small><span class="pr">Combo ${fm(m.combo)}</span></button>`).join('');specBtn.textContent='Ficha técnica del '+s.model;specBtn.dataset.spec=s.model;
  simple.innerHTML=SIMPLE[mode].map(k=>field(k,mode,1)).join('');finF.innerHTML=s.fin?FIN.map(k=>field(k,mode,1)).join(''):'';precise.style.display=mode==='productor'?'':'none';precise.innerHTML=(mode==='productor'?(s.ben?`<div class="precise on"><div><b>Incluye el ahorro en ${esc(s.crop.toLowerCase())}</b><span>${fm(cropCalc(s.crop).total)} por ha por ciclo en agroquímicos y cosecha</span></div><div class="pa"><button class="link" data-goto="cultivos" data-seecrop="1">Cambiar</button><button class="link" id="benOff">Quitar</button></div></div>`:`<div class="precise"><div><b>¿Quieres un cálculo más preciso?</b><span>Escoge tu cultivo y sumamos lo que ahorras en agroquímicos y en cosecha.</span></div><button class="btn ghost" data-goto="cultivos" data-seecrop="1">Escoger mi cultivo</button></div>`):'');adv.innerHTML=ADV[mode].map(k=>field(k,mode)).join('');mEqE.textContent=(mode==='productor'?'Cultivos propios':'Servicio')+' · '+md(s.model).id;
  document.querySelectorAll('[data-cur]').forEach(b=>b.style.color=b.dataset.cur===S.cur?'var(--ink)':'');
@@ -1354,57 +1355,54 @@ const linesHTML=rows=>rows.map(([a,b,c,w,col])=>`<div class="${c||''}"><span>${a
 
 const ym=mo=>{mo=Math.max(0,Math.round(mo));const y=Math.floor(mo/12),r=mo%12;if(!y&&!r)return 'menos de 1 mes';return [y?y+(y===1?' año':' años'):'',r?r+(r===1?' mes':' meses'):''].filter(Boolean).join(' y ')};
 function render(){const mode=S.mode,s=S[mode],R=calc(mode),m=md(s.model),L=R.L,CW=cashWeeks(mode,R,s,Math.max(5,s.vida));let kp=[],big=0,unit='',fmt=v=>num(v);alertBox.innerHTML='';splitBox.innerHTML='';
- const credTxt=s.fin?` Con crédito pagas ${fm(L.eng)} de enganche y ${num(L.meses)} pagos de ${fm(L.cuota)} al mes.`:'';
  if(mode==='productor'){const ok=isFinite(R.payYears);rKick.textContent=ok?'Tu dron se paga en':'Con estos números';
   if(ok){const mo=R.payYears*12;if(mo<24){big=Math.max(1,Math.round(mo));unit=big===1?'mes':'meses'}else{big=R.payYears;unit='años';fmt=v=>num(v,1)}}else unit='no se paga';
-  say.innerHTML=ok?`Con el <b>${m.id}</b>, aplicar 1 ha te cuesta <b>${fm(R.caja)}</b> en vez de ${fm(s.hoy)}. ${s.ben?`En ${esc(s.crop.toLowerCase())} ahorras además <b>${fm(R.extraHa)}</b> por ha por ciclo en agroquímicos y cosecha. `:''}En total te quedan <b>${fm(R.flujo)}</b> al año.${credTxt}`:`Aplicar con dron cuesta ${fm(R.caja)} por ha y hoy pagas ${fm(s.hoy)}. Suma el ahorro del cultivo o más hectáreas.`;
-  kp=[['Inversión total',fm(R.inv)],['Con dron, aplicar 1 ha te cuesta',fm(R.caja),'good']];
+  kp=[['Inversión total',fm(R.inv)],[`Costo por hectárea con dron <small>hoy pagas ${fm(s.hoy)}</small>`,fm(R.caja),'good']];
   const parts=[['Ahorro al aplicar',R.apl,'var(--acc)']];if(s.ben)parts.push(['Ahorro en agroquímicos',R.cc.ahorro*s.ha*s.ciclos,'var(--acc2)'],['Cosecha que ya no se pisa',(R.cc.huella+R.cc.comp)*s.ha*s.ciclos,'var(--blue)']);
   if(parts.length>1&&R.flujo>0){const tot=parts.reduce((a,b)=>a+Math.max(0,b[1]),0)||1;kp=kp.concat(parts.filter(p=>p[1]).map(([l,v,col])=>[l+' al año',fm(v),v<0?'warn':'',Math.max(0,v)/tot*100,col]))}
-  kp.push(['Te queda al año',fm(R.flujo),R.flujo>=0?'good':'warn']);if(s.fin)kp.push(['Pago mensual del crédito',fm(L.cuota)]);
+  kp.push(['Ahorro total al año',fm(R.flujo),R.flujo>=0?'good':'warn']);if(s.fin)kp.push(['Pago mensual del crédito',fm(L.cuota)]);
   if(s.ha/R.haDia>3)alertBox.innerHTML=`<div class="alert">Cada pasada te toma ${num(s.ha/R.haDia,1)} días. Si la plaga no espera, revisa en “¿Cuál me conviene?” un modelo más grande o un segundo dron.</div>`;
-  if(s.fin&&L.cuota*12>R.flujo)alertBox.innerHTML+=`<div class="alert">Los pagos del crédito (${fm(L.cuota*12)} al año) son más que lo que ahorras al año (${fm(R.flujo)}). Tendrías que poner dinero de tu bolsillo mientras dure el crédito.</div>`;
+  if(s.fin&&L.cuota*12>R.flujo)alertBox.innerHTML+=`<div class="alert">Los pagos del crédito (${fm(L.cuota*12)} al año) son mayores que tu ahorro del año (${fm(R.flujo)}). Tendrías que poner dinero propio mientras dure el crédito.</div>`;
   if(G[R.cc.k.c.g].inv&&s.ben)alertBox.innerHTML+=`<div class="alert">Muchas flores se cultivan en invernadero, donde el dron no vuela. Cuenta solo la superficie a cielo abierto.</div>`}
  else{const ok=isFinite(R.payDias);rKick.textContent=ok?'Tu equipo se paga en':'Con estos números';if(ok){big=Math.ceil(R.payDias);unit='días de trabajo'}else unit='no se paga';
-  say.innerHTML=ok?`Cada día fumigas <b>${num(R.haDia,1)} ha</b> (${num(s.haH,1)} ha por hora × ${num(s.hrs,1)} h) y cobras <b>${fm(R.ingDia)}</b>. Después de gastos te quedan <b>${fm(R.ganDia)}</b> por día y <b>${fm(R.ganSem)}</b> por semana.${credTxt}`:`Cada hectárea te cuesta ${fm(R.caja)} y cobras ${fm(s.cobro)}. Sube tu precio o tus hectáreas por día.`;
-  kp=[['Inversión total',fm(R.inv)],['Ingreso por día',fm(R.ingDia)],['Gastos por día',fm(R.opDia)],['Te queda por día',fm(R.ganDia),R.ganDia>=0?'good':'warn'],['Te queda por semana',fm(R.ganSem),R.ganSem>=0?'good':'warn']];
+  kp=[['Inversión total',fm(R.inv)],[`Ganancia por semana <small>${s.diasSem} días de trabajo</small>`,fm(R.ganSem),R.ganSem>=0?'good':'warn'],['Ganancia al año',fm(R.flujo),R.flujo>=0?'good':'warn']];
   if(s.fin)kp.push(['Pago mensual del crédito',fm(L.cuota)]);
-  if(s.fin&&L.cuota*12>R.flujo)alertBox.innerHTML=`<div class="alert">Los pagos del crédito (${fm(L.cuota*12)} al año) son más que lo que te queda en el año (${fm(R.flujo)}). Tendrías que poner dinero de tu bolsillo mientras dure el crédito.</div>`}
+  if(s.fin&&L.cuota*12>R.flujo)alertBox.innerHTML=`<div class="alert">Los pagos del crédito (${fm(L.cuota*12)} al año) son mayores que la ganancia del año (${fm(R.flujo)}). Tendrías que poner dinero propio mientras dure el crédito.</div>`}
  const wk=CW.full,calTxt=wk==null?'':mode==='servicio'?`Desde la compra: <b>${ym(wk*12/52)}</b> (semana ${(wk-1)%52+1} del año ${Math.ceil(wk/52)}), trabajando ${s.diasSem} días por semana durante ${s.semanas} semanas al año.`:`Es decir, <b>${ym(R.payYears*12)}</b> desde la compra.`;
  bigWhen.innerHTML=calTxt;bigWhen.style.display=calTxt?'':'none';
  countTo(bigN,unit!=='no se paga'?big:0,fmt);bigU.textContent=unit;kpis.innerHTML=linesHTML(kp);
  const p=Math.max(0,Math.min(100,R.flujo/L.total*100)),per='el primer año';meter.style.width=p+'%';
  meterTxt.textContent=R.flujo>0?(p>=100?`En ${per} recuperas todo${s.fin?', con intereses,':''} y te sobran ${fm(R.flujo-L.total)}.`:`En ${per} regresa el ${num(p)}% de lo que pagas por el equipo${s.fin?' con intereses':''}.`):'Todavía no regresa dinero con estos datos.';
- eqSum.textContent=`Inversión de ${fm(R.inv)}: dron ${fm(s.price)}, ${s.bat} baterías ${md(s.model).bn} de ${fm(s.batP)}, generador ${fm(s.gen)}${s.plat?', plataforma '+fm(s.plat):''}. Vida útil ${s.vida} años, baterías de ${num(s.cyc)} ciclos, reventa ${s.resid}%.`;
- rFoot.textContent=`${num(R.haCarga,1)} ha por carga a ${s.lha} L/ha. Las ${s.bat} baterías del equipo dan para unas ${num(R.vidaHa)} ha (${num(R.vidaAnos,1)} años a este ritmo); después se aparta ${fm(R.batHa,2)} por ha para comprar nuevas.`;
+ eqSum.textContent=`Dron ${fm(s.price)}, ${s.bat} baterías de ${fm(s.batP)}, generador ${fm(s.gen)}${s.plat?', plataforma '+fm(s.plat):''}. Vida útil de ${s.vida} años.`;
+ rFoot.textContent='';rFoot.style.display='none';
  /* forma de pago */
  finBox.querySelectorAll('[data-fin]').forEach(b=>b.setAttribute('aria-pressed',String(!!s.fin===(b.dataset.fin==='1'))));
- finSum.innerHTML=s.fin?linesHTML([['Enganche',fm(L.eng)],['Monto del crédito',fm(L.monto)],['Pago mensual',fm(L.cuota),'good'],['Intereses del crédito',fm(L.int)],['Total que pagas por el equipo',fm(L.total)]]):linesHTML([['Pagas hoy',fm(R.inv)]]);
+ finSum.innerHTML=s.fin?linesHTML([['Enganche',fm(L.eng)],['Cantidad financiada',fm(L.monto)],['Pago mensual',fm(L.cuota),'good'],['Intereses totales',fm(L.int)],['Costo total del equipo',fm(L.total)]]):linesHTML([['Pago único',fm(R.inv)]]);
+ amBtn.style.display=s.fin?'':'none';renderAmort(L,s);
  const m2=md(s.model),cargas=R.haAno/R.haCarga;let fx;
- if(mode==='productor')fx=[['Hectáreas que aplicas al año',num(R.haAno)+' ha',`${s.ha} ha × ${s.apps} aplicaciones × ${s.ciclos} ${s.ciclos===1?'ciclo':'ciclos'}`],['Días de vuelo al año',num(R.diasAno,1),`a ${num(R.haDia,1)} ha por día con el ${m2.id}`],['Cada pasada a tu rancho',num(s.ha/R.haDia,1)+(s.ha/R.haDia<1.05?' día':' días'),'con tractor tomaría unas '+num(s.ha*0.5/8,1)+' jornadas'],['Agua que dejas de cargar',num(R.haAno*Math.max(0,400-s.lha)/1000)+' m³','al año, contra 400 L/ha con tractor'],['Cargas de batería al año',num(cargas),`${num(R.haCarga,1)} ha por carga`],['Gasto con dron al año',fm(R.caja*R.haAno),'contra '+fm(s.hoy*R.haAno)+' hoy']];
- else fx=[['Hectáreas por día',num(R.haDia,1)+' ha',`${num(s.haH,1)} ha por hora × ${num(s.hrs,1)} h`],['Hectáreas al año',num(R.haAno)+' ha',`${num(R.diasAno)} días: ${s.diasSem} por semana × ${s.semanas} semanas`],['Hectáreas para recuperar',isFinite(R.payHa)?num(R.payHa)+' ha':'—',s.fin?'lo que tienes que fumigar para pagar el equipo con intereses':'lo que tienes que fumigar para pagar el equipo'],['Cargas de batería por día',num(R.haDia/R.haCarga,1),`${num(R.haCarga,1)} ha por carga a ${s.lha} L/ha`],['Gasolina del generador por día',num(s.genLh*s.hrs,1)+' L',`${num(s.genLh,1)} L/h × ${num(s.hrs,1)} h`],['Agua por día',num(R.haDia*s.lha/1000,1)+' m³','lo que cargas en la camioneta']];
+ if(mode==='productor')fx=[['Hectáreas que aplicas al año',num(R.haAno)+' ha',`${s.ha} ha × ${s.apps} aplicaciones × ${s.ciclos} ${s.ciclos===1?'ciclo':'ciclos'}`],['Días de vuelo al año',num(R.diasAno,1),`a ${num(R.haDia,1)} ha por día con el ${m2.id}`],['Cada pasada a tu rancho',num(s.ha/R.haDia,1)+(s.ha/R.haDia<1.05?' día':' días'),'con tractor tomaría unas '+num(s.ha*0.5/8,1)+' jornadas'],['Agua que dejas de cargar',num(R.haAno*Math.max(0,400-s.lha)/1000)+' m³','al año, contra 400 L/ha con tractor'],[`Las ${s.bat} baterías alcanzan para`,`${num(R.vidaHa)} ha`,`unos ${num(R.vidaAnos,1)} años a este ritmo; después se apartan ${fm(R.batHa,2)} por ha para baterías nuevas`],['Gasto con dron al año',fm(R.caja*R.haAno),'contra '+fm(s.hoy*R.haAno)+' hoy']];
+ else fx=[['Hectáreas por día',num(R.haDia,1)+' ha',`${num(s.haH,1)} ha por hora × ${num(s.hrs,1)} h`],['Hectáreas al año',num(R.haAno)+' ha',`${num(R.diasAno)} días: ${s.diasSem} por semana × ${s.semanas} semanas`],['Hectáreas para recuperar',isFinite(R.payHa)?num(R.payHa)+' ha':'—',s.fin?'superficie necesaria para pagar el equipo con intereses':'superficie necesaria para pagar el equipo'],['Cargas de batería por día',num(R.haDia/R.haCarga,1),`${num(R.haCarga,1)} ha por carga a ${s.lha} L/ha`],[`Las ${s.bat} baterías alcanzan para`,`${num(R.vidaHa)} ha`,`unos ${num(R.vidaAnos,1)} años a este ritmo; después se apartan ${fm(R.batHa,2)} por ha para baterías nuevas`],['Agua por día',num(R.haDia*s.lha/1000,1)+' m³','lo que cargas en la camioneta']];
  facts.innerHTML='<h3 style="grid-column:1/-1;margin-bottom:4px">Tu operación en números</h3>'+fx.map(([a,b,c])=>`<div><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('');
  /* ingresos y pagos (servicio) */
  document.getElementById('s-money').style.display=mode==='servicio'?'':'none';
  if(mode==='servicio')renderMoney(R,s,CW);
- const lbl='Año';chT.textContent='Tu dinero año con año';chS.textContent=`Lo que llevas recuperado, ya descontado lo que pagas por el equipo (${fm(L.total)}${s.fin?' con intereses':''})`;
- yrStrip.innerHTML=[1,2,3,4,5].map(y=>{const v=CW.rows[52*y-1].cum,a=Math.abs(v),t=(v<0?'−$':'$')+(a>=1e6?num(a/1e6,2)+' M':num(a/1e3)+' mil');return `<div class="${v<0?'neg':'pos'}"><span>${lbl} ${y}</span><b>${S.cur==='USD'?fmk(v):t}</b></div>`}).join('');
+ chT.textContent='Tu dinero año con año';chS.textContent=`Dinero recuperado, ya descontado el costo del equipo (${fm(L.total)}${s.fin?' con intereses':''})`;
  pillV.textContent=unit==='no se paga'?unit:(fmt(big)+' '+unit);drawChart(R,mode);scheduleRisk();save()}
 function renderMoney(R,s,CW){const d=s.diasSem,t=R.diasAno,L=R.L,row=(cls,l,sm,v)=>`<tr class="${cls}"><td>${l}${sm?`<small>${sm}</small>`:''}</td><td>${fm(v)}</td><td>${fm(v*d)}</td><td>${fm(v*t)}</td></tr>`;
  let h=`<thead><tr><th>Concepto</th><th>Por día</th><th>Por semana</th><th>Por año</th></tr></thead><tbody>`+
   row('in','Ingresos',`${num(R.haDia,1)} ha × ${fm(s.cobro)}`,R.ingDia)+
   row('out','Gasolina del generador',`${num(s.genLh,1)} L/h × ${num(s.hrs,1)} h × ${fm(s.fuelP)}/L`,-R.genDia)+
-  row('out','Comisión piloto y ayudante',`${fm(s.comi)} × ${num(R.haDia,1)} ha`,-R.comiDia)+
-  row('out','Viáticos del personal','',-s.viat)+
+  row('out','Pago al piloto y ayudante',`${fm(s.comi)} × ${num(R.haDia,1)} ha`,-R.comiDia)+
+  row('out','Viáticos del personal','comidas y hospedaje',-s.viat)+
   row('out','Gasolina de la camioneta','',-s.truck)+
   row('out','Mantenimiento y seguro',`${fm(s.rm+s.seg)} al año ÷ ${num(t)} días`,-R.fixDia)+
-  row('sub','Gastos de operación','',-R.opDia)+
-  row('tot','Te queda','',R.ganDia)+'</tbody>';
+  row('sub','Total de gastos','',-R.opDia)+
+  row('tot','Ganancia','',R.ganDia)+'</tbody>';
  if(s.fin)h+=`<tbody><tr class="pay"><td>Pago del crédito<small>${fm(L.cuota)} al mes durante ${num(L.meses)} meses, haya o no trabajo</small></td><td>—</td><td>—</td><td>${fm(-L.cuota*12)}<small>al año</small></td></tr></tbody>`;
  moneyT.innerHTML=h;
  /* semana por semana: semanas de trabajo una por una; fuera de temporada, agrupadas hasta cada pago */
  const rows=CW.rows.slice(0,52),cell=v=>v?fm(v):'—',out=[],cr=s.fin,dc=v=>cr?`<td>${v?fm(v):'—'}</td>`:'';let g=null;
- const flush=()=>{if(!g)return;out.push(`<tr class="off${g.rec?' rec':''}"><td>${g.a===g.b?'Semana '+g.a:'Semanas '+g.a+' a '+g.b}<small>sin trabajo</small></td><td>—</td><td>${cell(-g.gas)}</td><td>${cell(-g.pago)}</td><td class="${g.net<0?'neg':''}">${cell(g.net)}</td><td class="${g.cum<0?'neg':'pos'}">${fm(g.cum)}</td>${dc(g.debe)}</tr>`);g=null};
+ const flush=()=>{if(!g)return;out.push(`<tr class="off${g.rec?' rec':''}"><td>${g.a===g.b?'Semana '+g.a:'Semanas '+g.a+' a '+g.b}<small>fuera de temporada</small></td><td>—</td><td>${cell(-g.gas)}</td><td>${cell(-g.pago)}</td><td class="${g.net<0?'neg':''}">${cell(g.net)}</td><td class="${g.cum<0?'neg':'pos'}">${fm(g.cum)}</td>${dc(g.debe)}</tr>`);g=null};
  out.push(`<tr class="start"><td>Compra del equipo<small>${s.fin?'enganche':'pago de contado'}</small></td><td>—</td><td>—</td><td>${fm(-L.eng)}</td><td class="neg">${fm(-L.eng)}</td><td class="neg">${fm(-L.eng)}</td>${dc(L.cuota*L.meses)}</tr>`);
  for(const r of rows){const isRec=CW.full===r.w;
   if(r.work){flush();out.push(`<tr class="${isRec?'rec':''}"><td>Semana ${r.w}<small>${r.dias} días · ${num(r.ha)} ha</small></td><td>${fm(r.ing)}</td><td>${fm(-r.gas)}</td><td>${cell(-r.pago)}</td><td class="${r.net<0?'neg':''}">${fm(r.net)}</td><td class="${r.cum<0?'neg':'pos'}">${fm(r.cum)}</td>${dc(r.debe)}</tr>`)}
@@ -1412,8 +1410,10 @@ function renderMoney(R,s,CW){const d=s.diasSem,t=R.diasAno,L=R.L,row=(cls,l,sm,v
  flush();
  const T=rows.reduce((a,r)=>({ha:a.ha+r.ha,ing:a.ing+r.ing,gas:a.gas+r.gas,pago:a.pago+r.pago,net:a.net+r.net}),{ha:0,ing:0,gas:0,pago:0,net:0});
  out.push(`<tr class="tot"><td>Total del año 1<small>${num(T.ha)} ha</small></td><td>${fm(T.ing)}</td><td>${fm(-T.gas)}</td><td>${cell(-T.pago)}</td><td>${fm(T.net)}</td><td>${fm(rows[51].cum)}</td>${dc(rows[51].debe)}</tr>`);
- weekT.innerHTML=`<thead><tr><th>Semana</th><th>Ingresos</th><th>Gastos</th><th>Pago del crédito</th><th>Te queda</th><th>Acumulado</th>${cr?'<th>Aún debes</th>':''}</tr></thead><tbody>${out.join('')}</tbody>`;
- const wt=w=>w<=52?`la semana ${w}`:`la semana ${(w-1)%52+1} del año ${Math.ceil(w/52)}`;wkNote.textContent=CW.full==null?'Con estos datos el equipo no se paga en '+Math.max(5,s.vida)+' años.':cr?`Recuperas el enganche en ${wt(CW.rec)}. En ${wt(CW.full)} ya juntaste lo que falta del crédito.`:`Recuperas lo que pagaste por el equipo en ${wt(CW.full)}.`}
+ weekT.innerHTML=`<thead><tr><th>Semana</th><th>Ingresos</th><th>Gastos</th><th>Pago del crédito</th><th>Resultado de la semana</th><th>Total acumulado</th>${cr?'<th>Saldo del crédito</th>':''}</tr></thead><tbody>${out.join('')}</tbody>`;
+ const wt=w=>w<=52?`la semana ${w}`:`la semana ${(w-1)%52+1} del año ${Math.ceil(w/52)}`;wkNote.textContent=wkNote2.textContent=CW.full==null?'Con estos datos el equipo no se paga en '+Math.max(5,s.vida)+' años.':cr?`El enganche se recupera en ${wt(CW.rec)} y en ${wt(CW.full)} ya se reunió lo que falta del crédito.`:`El costo del equipo se recupera en ${wt(CW.full)}.`}
+function renderAmort(L,s){amE.textContent=`${fm(L.monto)} a ${num(L.meses)} meses, ${num(s.tasaC,1)}% de interés anual`;let bal=L.monto,ti=0,tc=0;const r=s.tasaC/1200,rs=[];for(let k=1;k<=L.meses;k++){const i=bal*r,c=L.cuota-i;bal=Math.max(0,bal-c);ti+=i;tc+=c;rs.push(`<tr><td>Mes ${k}</td><td>${fm(L.cuota)}</td><td>${fm(i)}</td><td>${fm(c)}</td><td>${fm(bal)}</td></tr>`)}
+ amT.innerHTML=`<thead><tr><th>Mes</th><th>Pago</th><th>Intereses</th><th>Abono al crédito</th><th>Saldo</th></tr></thead><tbody>${rs.join('')}<tr class="tot"><td>Total</td><td>${fm(L.cuota*L.meses)}</td><td>${fm(ti)}</td><td>${fm(tc)}</td><td>—</td></tr></tbody>`}
 
 let riskT=0;function scheduleRisk(){clearTimeout(riskT);riskT=setTimeout(renderRisk,140)}
 const yrs=v=>!isFinite(v)?'no se paga':v<2?num(Math.max(1,Math.round(v*12)))+' meses':num(v,1)+' años';
@@ -1582,9 +1582,9 @@ function renderQuote(){const mode=S.mode,s=S[mode],P=mode==='productor',m=md(s.m
  const sum=items.reduce((a,i)=>a+i[2]*i[3],0),base=Q.iva==='add'?sum:sum/1.16,iva=Q.iva==='add'?sum*.16:sum-base,total=base+iva;
  const line=(a,b,c='')=>`<tr class="${c}"><td>${a}</td><td>${b}</td></tr>`;
  let amort='';if(s.fin){let bal=L.monto;const r=s.tasaC/1200,rs=[];for(let k=1;k<=L.meses;k++){const i=bal*r,c=L.cuota-i;bal=Math.max(0,bal-c);rs.push(`<tr><td>${k}</td><td>${fm(L.cuota)}</td><td>${fm(i)}</td><td>${fm(c)}</td><td>${fm(bal)}</td></tr>`)}
-  amort=`<h4>Tabla de pagos del crédito</h4><table class="qt am"><thead><tr><th>Mes</th><th>Pago</th><th>Interés</th><th>Capital</th><th>Saldo</th></tr></thead><tbody>${rs.join('')}</tbody></table>`}
- const roi=P?[['Superficie',`${num(s.ha)} ha · ${s.apps} aplicaciones por ciclo · ${s.ciclos} ${s.ciclos===1?'ciclo':'ciclos'} al año`],['Hectáreas aplicadas al año',num(R.haAno)+' ha'],['Hoy te cuesta aplicar 1 ha',fm(s.hoy)],['Con el dron te cuesta',fm(R.caja)+' por ha'],['Ahorro al aplicar, al año',fm(R.apl)],...(s.ben?[[`Ahorro en agroquímicos y cosecha (${esc(s.crop.toLowerCase())})`,fm(R.extraAno)+' al año']]:[]),['Te queda al año',fm(R.flujo)]]
-  :[['Hectáreas por día',`${num(R.haDia,1)} ha (${num(s.haH,1)} ha/h × ${num(s.hrs,1)} h)`],['Tarifa',fm(s.cobro)+' por ha'],['Ingreso por día',fm(R.ingDia)],['Gastos por día',fm(R.opDia)],['Te queda por día',fm(R.ganDia)],['Te queda por semana',fm(R.ganSem)+` (${s.diasSem} días)`],['Te queda al año',fm(R.flujo)+` (${num(R.diasAno)} días de trabajo)`]];
+  amort=`<h4>Tabla de pagos del crédito</h4><table class="qt am"><thead><tr><th>Mes</th><th>Pago</th><th>Intereses</th><th>Abono al crédito</th><th>Saldo</th></tr></thead><tbody>${rs.join('')}</tbody></table>`}
+ const roi=P?[['Superficie',`${num(s.ha)} ha · ${s.apps} aplicaciones por ciclo · ${s.ciclos} ${s.ciclos===1?'ciclo':'ciclos'} al año`],['Hectáreas aplicadas al año',num(R.haAno)+' ha'],['Hoy te cuesta aplicar 1 ha',fm(s.hoy)],['Con el dron te cuesta',fm(R.caja)+' por ha'],['Ahorro al aplicar, al año',fm(R.apl)],...(s.ben?[[`Ahorro en agroquímicos y cosecha (${esc(s.crop.toLowerCase())})`,fm(R.extraAno)+' al año']]:[]),['Ahorro total al año',fm(R.flujo)]]
+  :[['Hectáreas por día',`${num(R.haDia,1)} ha (${num(s.haH,1)} ha/h × ${num(s.hrs,1)} h)`],['Tarifa',fm(s.cobro)+' por ha'],['Ingreso por día',fm(R.ingDia)],['Gastos por día',fm(R.opDia)],['Ganancia por día',fm(R.ganDia)],['Ganancia por semana',fm(R.ganSem)+` (${s.diasSem} días)`],['Ganancia al año',fm(R.flujo)+` (${num(R.diasAno)} días de trabajo)`]];
  const pay=isFinite(R.payYears)?(P?ym(R.payYears*12):`${num(Math.ceil(R.payDias))} días de trabajo`):'no se paga con estos datos';
  const CW=cashWeeks(mode,R,s,Math.max(5,s.vida)),cal=!P&&CW.full?ym(CW.full*12/52)+' desde la compra':P&&isFinite(R.payYears)?ym(R.payYears*12)+' desde la compra':'';
  qDoc.innerHTML=`<header class="qh"><img src="${LOGO.l}" alt="FAMAQ"><div><b>Cotización informativa</b><span>${hoy}</span><span>Vigente hasta el ${vence}</span></div></header>
@@ -1592,7 +1592,7 @@ function renderQuote(){const mode=S.mode,s=S[mode],P=mode==='productor',m=md(s.m
  <section class="qe"><img src="${IMG[m.id]||''}" alt="DJI Agras ${m.id}"><div><h3>DJI Agras ${m.id}</h3><ul><li>Tanque de aspersión: ${m.tank} L</li><li>Esparcido: ${m.spread}</li><li>Ancho de aplicación: ${m.width}</li><li>Flujo máximo: ${m.flow}</li><li>Batería: ${m.bn} · Generador: ${m.gn}</li></ul></div></section>
  <h4>Desglose del precio</h4><table class="qt"><thead><tr><th>Concepto</th><th>Cant.</th><th>Precio unitario</th><th>Importe</th></tr></thead><tbody>${items.map(([a,b,q,u])=>`<tr><td>${a}${b?`<small>${b}</small>`:''}</td><td>${q}</td><td>${fm(Q.iva==='add'?u:u/1.16)}</td><td>${fm(q*(Q.iva==='add'?u:u/1.16))}</td></tr>`).join('')}</tbody>
  <tfoot><tr><td colspan="3">Subtotal</td><td>${fm(base)}</td></tr><tr><td colspan="3">IVA 16%</td><td>${fm(iva)}</td></tr><tr class="tt"><td colspan="3">Total</td><td>${fm(total)}</td></tr></tfoot></table>
- <h4>Forma de pago</h4><table class="qt kv"><tbody>${s.fin?line('Enganche',`${num(s.eng)}% · ${fm(L.eng)}`)+line('Monto del crédito',fm(L.monto))+line('Tasa de interés anual',num(s.tasaC,1)+'%')+line('Plazo',num(L.meses)+' meses')+line('Pago mensual',fm(L.cuota),'hl')+line('Intereses del crédito',fm(L.int))+line('Total que pagas por el equipo',fm(L.total),'tt'):line('Pago de contado',fm(total),'tt')}</tbody></table>
+ <h4>Forma de pago</h4><table class="qt kv"><tbody>${s.fin?line('Enganche',`${num(s.eng)}% · ${fm(L.eng)}`)+line('Cantidad financiada',fm(L.monto))+line('Interés anual',num(s.tasaC,1)+'%')+line('Plazo',num(L.meses)+' meses')+line('Pago mensual',fm(L.cuota),'hl')+line('Intereses totales',fm(L.int))+line('Costo total del equipo',fm(L.total),'tt'):line('Pago de contado',fm(total),'tt')}</tbody></table>
  ${amort}
  <h4>Retorno de tu inversión</h4><table class="qt kv"><tbody>${roi.map(([a,b])=>line(a,b)).join('')}${line('El equipo se paga en',pay+(cal&&!P?` · ${cal}`:''),'tt')}</tbody></table>
  <h4>Supuestos del cálculo</h4><p class="qs2">${P?`${num(s.lha)} L/ha de agua con dron, ${num(R.haDia,1)} ha por día de vuelo, gasolina a ${fm(s.fuelP)}/L, mantenimiento y seguro de ${fm(s.rm+s.seg)} al año.`:`${num(s.lha)} L/ha de agua, comisión de piloto y ayudante de ${fm(s.comi)}/ha, viáticos de ${fm(s.viat)} y camioneta de ${fm(s.truck)} por día, gasolina a ${fm(s.fuelP)}/L, mantenimiento y seguro de ${fm(s.rm+s.seg)} al año.`} Baterías de ${num(s.cyc)} ciclos; el equipo trae ${s.bat}, que alcanzan para unas ${num(R.vidaHa)} ha.</p>
@@ -1681,12 +1681,12 @@ riskBox.addEventListener('toggle',()=>{if(riskBox.open){riskW=0;renderRisk()}});
 document.querySelectorAll('[data-logo]').forEach(e=>e.src=LOGO[e.dataset.logo]);
 
 buildForm();show();
+/* pausar animaciones fuera de pantalla */
+{const io=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('idle',!e.isIntersecting)},{rootMargin:'80px'});
+ document.querySelectorAll('.stage,.craft,.crops,#tPlots,#tBars,#rowsB,.bb').forEach(el=>io.observe(el));
+ document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('idle',document.hidden))}
 }
 </script>
 </body>
 </html>
 
-/* pausar animaciones fuera de pantalla */
-{const io=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('idle',!e.isIntersecting)},{rootMargin:'80px'});
- document.querySelectorAll('.stage,.craft,.crops,#tPlots,#tBars,#rowsB,.bb').forEach(el=>io.observe(el));
- document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('idle',document.hidden))}
