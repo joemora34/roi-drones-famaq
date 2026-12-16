@@ -449,6 +449,47 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
 @media(max-width:560px){#moneyT{font-size:12.5px}#moneyT th{font-size:10px;padding:8px 4px;white-space:normal}#moneyT td{padding:9px 4px}#moneyT td:first-child{min-width:0;font-size:13px}#moneyT td small{font-size:10.5px}#moneyT tr.tot td{font-size:13.5px}.wk{font-size:13px}.wk td,.wk th{padding:8px 6px}}
 #finSum div{font-size:14px;padding:7px 0}#finSum b{font-size:15px}
 .when{margin:-2px 0 12px;font-size:14.5px;color:var(--mute);padding:8px 12px;border-left:3px solid var(--acc2);background:color-mix(in srgb,var(--acc2) 9%,transparent);border-radius:0 10px 10px 0}.when b{color:var(--ink)}
+
+.recx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:10px}
+.recx div{border:1px solid var(--line2);border-radius:14px;padding:12px 14px;background:var(--glass2)}
+.recx span{display:block;font-size:11.5px;font-weight:650;color:var(--mute)}.recx b{display:block;font-size:18px;margin-top:2px}.recx small{display:block;font-size:12px;color:var(--mute);margin-top:3px;line-height:1.35}
+.rect td small{display:block;font-size:11.5px;color:var(--mute);font-weight:400;margin-top:2px}
+.rect tr.no td{opacity:.55}.rect th{white-space:nowrap;font-size:11px}.rect td{font-size:14px;padding-inline:8px}.rect th{padding-inline:8px}
+.rtools{display:none;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.rtools button{min-height:36px;border:1px solid var(--line2);background:var(--glass2);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+@media(max-width:600px){.rtools{display:flex}.rect th .qm,.rect th .minib{display:none}}
+.sc{display:inline-block;width:46px;height:6px;border-radius:9px;background:var(--line);margin-right:8px;vertical-align:middle;overflow:hidden}.sc i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.ra{display:flex;gap:12px}
+.qm{width:20px;height:20px;min-height:0;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--mute);font-size:11px;font-weight:700;padding:0;vertical-align:1px;margin-left:4px;cursor:pointer}
+.minib{min-height:0;border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:99px;font-size:11px;font-weight:650;padding:2px 9px;margin-left:6px;cursor:pointer;vertical-align:1px}
+.explain{font-size:13.5px;line-height:1.5;margin:10px 0 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--acc) 8%,transparent);border:1px solid color-mix(in srgb,var(--acc) 25%,transparent)}
+.qbtn{width:100%;margin-top:14px}
+.qform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px 14px;margin-top:10px}
+.qform label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:650;color:var(--mute)}
+.qform input,.qform select{min-height:44px;border:1px solid var(--line2);border-radius:12px;background:var(--glass2);color:var(--ink);padding:8px 12px;font-size:16px}
+.qdoc{background:#fff;color:#0a1430;border-radius:14px;padding:clamp(18px,4vw,40px);box-shadow:0 10px 40px -20px rgba(2,20,60,.4);font-size:13.5px;line-height:1.45;color-scheme:light}
+.qdoc h3{font-size:22px;margin:0 0 4px;color:#022060}.qdoc h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#022060;margin:22px 0 6px;border-bottom:2px solid #022060;padding-bottom:4px}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:3px solid #022060;padding-bottom:14px}.qh img{width:170px;height:auto}.qh div{text-align:right;display:flex;flex-direction:column}.qh b{font-size:16px;color:#022060}.qh span{font-size:12px;color:#545e78}
+.qc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 18px;margin:14px 0 4px}.qc span{display:block;font-size:11px;color:#545e78}.qc b{font-size:13.5px}
+.qe{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;margin-top:14px;padding:14px;border:1px solid #dfe4ee;border-radius:12px}.qe img{width:100%;height:auto}.qe p{margin:0 0 6px;color:#545e78}.qe ul{margin:0;padding-left:18px}
+@media(max-width:560px){.qe{grid-template-columns:1fr}.qh{flex-direction:column;align-items:flex-start}.qh div{text-align:left}}
+.qt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.qt th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#545e78;text-align:right;padding:6px 8px;border-bottom:1px solid #c9d0de}
+.qt td{padding:7px 8px;border-bottom:1px solid #eef1f6;text-align:right;vertical-align:top}.qt th:first-child,.qt td:first-child{text-align:left;padding-left:0}.qt td small{display:block;color:#7a839a;font-size:11.5px}
+.qt tfoot td{border-bottom:0;font-weight:600}.qt tr.tt td{font-size:16px;font-weight:800;color:#022060;border-top:2px solid #022060}.qt tr.hl td{font-weight:700;color:#022060}
+.qt.kv td:last-child{font-weight:600}.am{font-size:12px}.am td{padding:4px 8px}
+.qs2{margin:0;color:#3a4560}.qs2.fine{margin-top:10px;font-size:11.5px;color:#7a839a}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:46px}.sig div{border-top:1px solid #0a1430;padding-top:6px;text-align:center;font-size:12px;color:#545e78}
+@media print{
+ @page{size:letter;margin:14mm}
+ html,body{background:#fff!important}
+ body>*:not(#mQuote){display:none!important}
+ html,body{height:auto!important;min-height:0!important;overflow:visible!important}
+ body::before,body::after{display:none!important}
+ #mQuote .noprint,#mQuote .noprint *{display:none!important}
+ #mQuote{position:absolute!important;inset:0 auto auto 0!important;display:block!important;background:none!important;padding:0!important;width:100%}
+ #mQuote>.glass{box-shadow:none!important;border:0!important;background:none!important;max-height:none!important;overflow:visible!important;padding:0!important;width:100%!important;animation:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .qdoc{box-shadow:none;padding:0;border-radius:0}
+ .qdoc h4{break-after:avoid}.qt tr,.qe,.sig,.qt.kv{break-inside:avoid}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');const h=t.tHead&&t.tHead.rows[0];c.dataset.l=h&&h.cells[i]?h.cells[i].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -534,6 +575,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
      <div id="splitBox"></div>
      <div class="meter"><i id="meter"></i></div>
      <p class="note" id="meterTxt" style="margin-top:8px"></p>
+     <button class="btn qbtn" data-quote="">Imprimir cotización</button>
      <div class="yrs" id="yrStrip"></div>
      <div id="alertBox"></div>
     </aside>
@@ -640,7 +682,12 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
 <div class="modal" id="mEq" role="dialog" aria-modal="true" aria-labelledby="mEqT"><div class="glass" style="width:min(640px,100%)"><div class="mh"><div><div class="eyebrow" id="mEqE"></div><h2 id="mEqT">Equipo, baterías y gastos</h2></div><button class="x" data-close aria-label="Cerrar">×</button></div>
  <p class="note">Precios estimados; ponle los de tu cotización. Todo se recalcula al momento.</p><div id="adv"></div>
  <div class="actions"><button class="link" id="reset">Volver a valores de fábrica</button><span class="note" style="align-self:center">Moneda:</span><button class="link" data-cur="MXN">Pesos</button><button class="link" data-cur="USD">Dólares</button></div></div></div>
-<div class="modal" id="mRec" role="dialog" aria-modal="true" aria-labelledby="mRecT"><div class="glass"><div class="mh"><div><div class="eyebrow" id="mRecE"></div><h2 id="mRecT">¿Cuál dron me conviene?</h2></div><button class="x" data-close aria-label="Cerrar">×</button></div><div id="recBody"></div></div></div>
+<div class="modal" id="mRec" role="dialog" aria-modal="true" aria-labelledby="mRecT"><div class="glass" style="width:min(1220px,100%)"><div class="mh"><div><div class="eyebrow" id="mRecE"></div><h2 id="mRecT">¿Cuál dron me conviene?</h2></div><button class="x" data-close aria-label="Cerrar">×</button></div><div id="recBody"></div></div></div>
+<div class="modal" id="mQuote" role="dialog" aria-modal="true" aria-labelledby="mQuoteT"><div class="glass" style="width:min(900px,100%)"><div class="mh noprint"><div><div class="eyebrow">Para imprimir o guardar en PDF</div><h2 id="mQuoteT">Cotización</h2></div><button class="x" data-close aria-label="Cerrar">×</button></div>
+ <div class="qform noprint"><label>Cliente<input data-q="cli" placeholder="Nombre del cliente" autocomplete="off"></label><label>Rancho o empresa<input data-q="ran" autocomplete="off"></label><label>Teléfono<input data-q="tel" inputmode="tel" autocomplete="off"></label><label>Asesor FAMAQ<input data-q="ase" autocomplete="off"></label>
+ <label>IVA<select data-q="iva"><option value="inc">Los precios ya incluyen IVA</option><option value="add">Sumar 16% de IVA</option></select></label><label>Vigencia<select data-q="vig"><option value="15">15 días</option><option value="30">30 días</option><option value="7">7 días</option></select></label></div>
+ <div class="actions noprint" style="margin:14px 0 18px"><button class="btn" id="qPrint">Imprimir o guardar PDF</button><span class="note" style="margin:0">Cambia el dron, el modo o la forma de pago en la calculadora y vuelve a abrir la cotización.</span></div>
+ <article class="qdoc" id="qDoc"></article></div></div>
 <div class="modal" id="mSpec" role="dialog" aria-modal="true" aria-labelledby="mSpecT"><div class="glass" style="width:min(780px,100%)"><div class="mh"><div><div class="eyebrow" id="mSpecE">Ficha técnica completa</div><h2 id="mSpecT"></h2></div><button class="x" data-close aria-label="Cerrar">×</button></div><div class="spec" id="specBody"></div></div></div>
 <div class="modal" id="mHelp" role="dialog" aria-modal="true"><div class="glass" style="width:min(520px,100%)"><div class="mh"><h3 id="shT"></h3><button class="x" data-close aria-label="Cerrar">×</button></div><p id="shP"></p></div></div>
 
@@ -1235,9 +1282,32 @@ function monteCarlo(mode,so,n,seed){const s0=so||S[mode],r=rng(seed||7),cc=mode=
 /* Recomendador: prueba todos los modelos con tus datos */
 function stateFor(mode,id){const s=S[mode],m=md(id),cur0=md(s.model),k=s.haH/cur0.haH;
  return {...s,model:id,price:m.mxn,batP:m.bm,gen:m.gm,genLh:m.genLh,haH:m.haH*k}}
-function recommend(mode){const s=S[mode];return M.map(m=>{const so=stateFor(mode,m.id),R=calc(mode,so),mc=monteCarlo(mode,so,400,11);
- const diasPasada=mode==='productor'?s.ha/(so.haH*so.hrs):null;return {m,so,R,mc,diasPasada,lento:mode==='productor'&&diasPasada>3}})
- .sort((a,b)=>(a.lento-b.lento)||(b.R.vpn-a.R.vpn))}
+/* rendimiento del dron según el tipo de cultivo: árboles y cultivos densos piden más agua y vuelo más lento */
+const CROPF={trop:.5,citr:.5,cadu:.5,nogal:.5,palm:.5,plan:.55,plat:.6,berry:.7,flor:.7,solan:.85,papa:.85,cana:.9,algo:.95,grano:1,legg:1,olea:1,forr:1};
+const cropF=g=>CROPF[g]??.9;
+const SEG=[['Pequeño','T25P'],['Mediano','T55 y T70P'],['Grande','T100']];
+const segOf=id=>id==='T25P'?0:id==='T100'?2:1;
+/* valor de reventa: el primer año pierde ~32% (equipo usado, garantía y modelo nuevo); después baja parejo hasta el % de reventa al final de la vida útil.
+   Las baterías valen según los ciclos que les quedan, a 60% del precio de una nueva. */
+function resale(s,R,y){if(y<=0)return{eq:s.price+s.gen,bat:s.bat*s.batP,total:s.price+s.gen+s.bat*s.batP,f:1};
+ const v=Math.max(2,s.vida),end=Math.max(.05,s.resid/100),r=Math.pow(Math.min(1,end/.68),1/(v-1)),f=y===1?.68:.68*Math.pow(r,y-1);
+ const cycY=R.haAno/R.haCarga/Math.max(1,s.bat),left=Math.max(0,1-cycY*y/s.cyc),eq=(s.price+s.gen)*f,bat=s.bat*s.batP*left*.6;
+ return{eq,bat,total:eq+bat,f,left}}
+function recommend(mode){const s=S[mode],N=2000,P=mode==='productor';
+ const cc=P?cropCalc(s.crop):null,g=P?cc.k.c.g:null,f=P?cropF(g):1,valor=P?cc.valor:0;
+ const liq=!P?(s.cobro>=500?'alta':s.cobro>=300?'media':'baja'):valor>=150000?'alta':valor>=50000?'media':'baja';
+ let L=M.map(m=>{const so=stateFor(mode,m.id),R=calc(mode,so),mc=monteCarlo(mode,so,N,11);
+  const haDiaC=so.haH*f*so.hrs,dias=P?s.ha/haDiaC:null;
+  return {m,so,R,mc,dias,haDiaC,ok:!P||dias<=2,res1:resale(so,R,1)}});
+ const E=L.filter(o=>o.ok),pool=E.length?E:L,nz=(v,arr)=>{const lo=Math.min(...arr),hi=Math.max(...arr);return hi>lo?(v-lo)/(hi-lo):1};
+ const W=P?{alta:{r:.3,p:.15,h:.4,c:.15},media:{r:.35,p:.25,h:.2,c:.2},baja:{r:.3,p:.3,h:.1,c:.3}}[liq]:{alta:{r:.45,p:.3,h:0,c:.25},media:{r:.4,p:.35,h:0,c:.25},baja:{r:.35,p:.35,h:0,c:.3}}[liq];
+ const V=pool.map(o=>o.R.vpn),I=pool.map(o=>o.R.inv);
+ for(const o of L){const pr=.6*o.mc.in2+.4*o.mc.inV,hol=P?Math.max(0,Math.min(1,(2-o.dias)/2)):0;
+  o.parts={r:nz(o.R.vpn,V),p:pr,h:hol,c:1-nz(o.R.inv,I)};o.score=Math.round(100*(W.r*o.parts.r+W.p*o.parts.p+W.h*o.parts.h+W.c*o.parts.c));if(!o.ok)o.score=Math.min(o.score,35)}
+ L.sort((a,b)=>(b.ok-a.ok)||(b.score-a.score));
+ const need=P?s.ha/2:0,seg=!P?null:need/f<=64?0:need/f<=168?1:2;
+ return {L,liq,valor,f,g,seg,W,N,cc}}
+
 
 
 
@@ -1475,10 +1545,60 @@ dgrid.innerHTML=M.map(m=>`<article class="dcard"><div class="ph">${IMG[m.id]?`<i
  <div class="acts"><button class="btn" data-spec="${m.id}">Ficha técnica completa</button><button class="btn ghost" data-calc="${m.id}">Calcular con este dron</button></div></article>`).join('');
 function openSpec(id){const m=md(id);mSpecT.textContent='DJI Agras '+id;mSpecE.textContent='Ficha técnica completa · '+SPEC_URL[id];
  specBody.innerHTML=`<div class="ph" style="max-width:520px;margin:6px auto 4px">${IMG[id]?`<img src="${IMG[id]}" alt="DJI Agras ${id}">`:''}</div>`+(SPEC[id]||[]).map(([t,rows])=>`<h4>${t}</h4><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`).join('')+`<p class="note" style="margin-top:16px">Fuente: ${SPEC_URL[id]}. Pesos de despegue a nivel del mar; DJI recomienda reducir unos 10 kg de carga por cada 1,000 m de altitud. La app DJI Agras fija la carga máxima según las condiciones.</p>`;openM('mSpec')}
-function renderRec(){const mode=S.mode,s=S[mode],L=recommend(mode),best=L[0];mRecE.textContent=(mode==='productor'?`Cultivos propios · ${num(s.ha)} ha de ${s.crop.toLowerCase()}`:`Servicio · ${num(s.dias)} días al año`);
- recBody.innerHTML=`<p class="note" style="margin-top:0">Probamos los ${M.length} modelos con tus mismos datos. Cada uno cambia el precio, las baterías, el generador, la gasolina y las hectáreas por día. Ordenamos por valor presente neto a ${s.vida} años${mode==='productor'?' y bajamos los que tardan más de 3 días en cubrir tu superficie':''}. La probabilidad sale de 400 escenarios por modelo.</p>
- <div class="scroll"><table class="stack"><thead><tr><th>Modelo</th><th class="n">Inversión</th><th class="n">Costo por ha</th><th class="n">Se paga en</th><th class="n">Valor presente</th><th class="n">Prob. de pagarse</th>${mode==='productor'?'<th class="n">Días por pasada</th>':''}<th></th></tr></thead><tbody>${L.map(o=>`<tr class="${o===best?'best':''}"><td><b>${o.m.id}</b>${o===best?'<span class="tag">Recomendado</span>':''}${o.m.id===s.model?'<span class="tag w">Actual</span>':''}</td><td class="n">${fm(o.R.inv)}</td><td class="n">${fm(o.R.costo)}</td><td class="n">${yrs(o.R.payYears)}</td><td class="n" style="color:${o.R.vpn>=0?'var(--acc)':'var(--bad)'}">${fm(o.R.vpn)}</td><td class="n">${num(o.mc.inV*100)}%</td>${mode==='productor'?`<td class="n" style="${o.lento?'color:var(--acc2)':''}">${num(o.diasPasada,1)}</td>`:''}<td><button class="link" data-use="${o.m.id}">Usar</button></td></tr>`).join('')}</tbody></table></div>
- <p class="note">El costo por ha incluye depreciación e interés. Recomendado: <b>${best.m.id}</b>, con ${fm(best.R.vpn)} de valor presente y ${num(best.mc.inV*100)}% de probabilidad de pagarse dentro de la vida útil.</p>`}
+let recDep=false;
+function renderRec(){const mode=S.mode,s=S[mode],P=mode==='productor',RR=recommend(mode),L=RR.L,best=L[0];
+ mRecE.textContent=P?`Cultivos propios · ${num(s.ha)} ha de ${s.crop.toLowerCase()}`:`Dar servicio · ${num(s.diasSem*s.semanas)} días de trabajo al año`;
+ const liqTxt={alta:'alta',media:'media',baja:'baja'}[RR.liq];
+ const intro=P?`<div class="recx"><div><span>Tu superficie</span><b>${num(s.ha)} ha</b><small>Rancho ${['pequeño','mediano','grande'][RR.seg]}: le corresponde un dron ${SEG[RR.seg][0].toLowerCase()} (${SEG[RR.seg][1]})</small></div>
+  <div><span>Tipo de cultivo</span><b>${esc(G[RR.g].n.split(':')[0])}</b><small>${RR.f<1?`El dron rinde ${num(RR.f*100)}% de lo normal: más agua y vuelo más lento`:'Cultivo abierto: el dron rinde al 100%'}</small></div>
+  <div><span>Rentabilidad del cultivo</span><b>${liqTxt[0].toUpperCase()+liqTxt.slice(1)}</b><small>${fm(RR.valor)} de cosecha por ha (SIAP 2025)${RR.liq==='alta'?': conviene más capacidad':RR.liq==='baja'?': conviene cuidar la inversión':''}</small></div>
+  <div><span>Regla de cobertura</span><b>2 días máximo</b><small>Para cubrir tus ${num(s.ha)} ha necesitas ${num(s.ha/2,1)} ha por día</small></div></div>`
+ :`<div class="recx"><div><span>Tu tarifa</span><b>${fm(s.cobro)} por ha</b><small>Rentabilidad ${liqTxt} del servicio</small></div><div><span>Tu temporada</span><b>${num(s.diasSem*s.semanas)} días</b><small>${s.diasSem} días por semana × ${s.semanas} semanas</small></div><div><span>Horas por día</span><b>${num(s.hrs,1)} h</b><small>con la capacidad de cada dron</small></div></div>`;
+ const w=RR.W,wt=[['Ganancia real',w.r],['Seguridad de pago',w.p],...(P?[['Capacidad de sobra',w.h]]:[]),['Inversión más baja',w.c]].filter(x=>x[1]);
+ const rows=L.map(o=>{const m=o.m,why=!o.ok?`No alcanza: tarda ${num(o.dias,1)} días`:P?`Cubre en ${num(o.dias,1)} ${o.dias<1.05?'día':'días'}`:`${num(o.so.haH*o.so.hrs,1)} ha por día`;
+  return `<tr class="${o===best?'best':''}${o.ok?'':' no'}"><td data-l="Dron"><b>${m.id}</b>${o===best?'<span class="tag">Recomendado</span>':''}${m.id===s.model?'<span class="tag w">Actual</span>':''}<small>${SEG[segOf(m.id)][0]} · ${why}</small></td>
+  <td class="n" data-l="Calificación"><span class="sc"><i style="width:${o.score}%"></i></span>${o.score}</td><td class="n" data-l="Inversión">${fm(o.R.inv)}</td><td class="n" data-l="Se paga en">${P?yrs(o.R.payYears):num(Math.ceil(o.R.payDias))+' días'}<small>${ym(o.R.payYears*12)}</small></td>
+  <td class="n" data-l="Ganancia real a ${s.vida} años" style="color:${o.R.vpn>=0?'var(--acc)':'var(--bad)'}">${fm(o.R.vpn)}</td><td class="n" data-l="Se paga en 2 años">${num(o.mc.in2*100)}%</td><td class="n" data-l="Si lo vendes en 1 año">${fm(o.res1.total)}<small>${num(o.res1.total/(o.so.price+o.so.gen+o.so.bat*o.so.batP)*100)}% de lo que pagaste</small></td>
+  <td data-l=""><div class="ra"><button class="link" data-use="${m.id}">Usar</button><button class="link" data-quote="${m.id}">Cotizar</button></div></td></tr>`}).join('');
+ const dep=recDep?`<div class="scroll" style="margin-top:14px"><table class="mt"><thead><tr><th>Modelo</th><th>Hoy</th>${[1,2,3,4,5].map(y=>`<th>Año ${y}</th>`).join('')}</tr></thead><tbody>${L.map(o=>`<tr><td><b>${o.m.id}</b></td>${[0,1,2,3,4,5].map(y=>{const v=resale(o.so,o.R,y);return `<td>${fm(v.total)}<small>${num(v.total/resale(o.so,o.R,0).total*100)}%</small></td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="note">Estimado de mercado de segunda mano. El dron y el generador pierden cerca de 32% el primer año (ya es usado, con menos garantía y con modelo nuevo en el mercado). Después bajan parejo hasta ${s.resid}% de su precio al año ${s.vida}, el valor de reventa de tu tabla de equipo. Las baterías valen según los ciclos que les quedan con tu ritmo de trabajo, a 60% del precio de una nueva. El precio real depende del estado, las horas de vuelo y el mantenimiento.</p>`:'';
+ recBody.innerHTML=intro+`<p class="note" style="margin:14px 0 4px">Probamos los ${M.length} drones con tus mismos datos y les damos una calificación de 0 a 100 que pesa: ${wt.map(([l,v])=>`${l.toLowerCase()} ${num(v*100)}%`).join(', ')}.${P?' Los que tardan más de 2 días en cubrir tu superficie quedan al final.':''}</p>
+ <div class="rtools"><button data-explain="exVpn">¿Qué es la ganancia real?</button><button data-explain="exProb">¿Cómo se calcula la probabilidad?</button><button data-dep="1">${recDep?'Ocultar':'Ver'} valor a 5 años</button></div>
+ <div class="scroll"><table class="stack rect"><thead><tr><th>Dron</th><th class="n">Calificación</th><th class="n">Inversión</th><th class="n">Se paga en</th><th class="n">Ganancia real a ${s.vida} años <button class="qm" data-explain="exVpn" aria-label="Qué es la ganancia real">?</button></th><th class="n">Se paga en 2 años <button class="qm" data-explain="exProb" aria-label="Cómo se calcula la probabilidad">?</button></th><th class="n">Si lo vendes en 1 año <button class="minib" data-dep="1">${recDep?'Ocultar':'Ver'} 5 años</button></th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+ <p class="explain" id="exVpn" hidden><b>Ganancia real (valor presente neto):</b> todo el dinero que te deja el dron en ${s.vida} años, más lo que te darían al venderlo, menos lo que pagaste, contado en pesos de hoy. Un peso dentro de 3 años vale menos que hoy, así que se descuenta con tu costo del dinero (${num(s.tasa,1)}% anual). Si es positivo, el dron te deja más que si ese dinero se quedara en el banco o pagando crédito.</p>
+ <p class="explain" id="exProb" hidden><b>Probabilidad de pagarse en 2 años:</b> repetimos la cuenta ${num(RR.N)} veces por dron, moviendo al azar el costo actual, las hectáreas por hora, la gasolina, las reparaciones, el ahorro y la vida de las baterías, con ${num(CRASH*100)}% de probabilidad de un accidente grave. Los ${M.length} drones usan los mismos escenarios, así la comparación es pareja. Es el % de escenarios en que el equipo se paga en 2 años o menos.</p>
+ ${dep}
+ <p class="note">Recomendado: <b>${best.m.id}</b>, con calificación de ${best.score}: ${P?`cubre tus ${num(s.ha)} ha en ${num(best.dias,1)} ${best.dias<1.05?'día':'días'}, `:''}te deja ${fm(best.R.vpn)} de ganancia real a ${s.vida} años y se paga en 2 años en ${num(best.mc.in2*100)}% de los escenarios.${P&&!L.some(o=>o.ok)?' Ningún dron cubre tu superficie en 2 días: considera dos drones o dividir el rancho.':''}</p>`}
+
+/* ---------- cotización ---------- */
+const Q={cli:'',ran:'',tel:'',ase:'',iva:'inc',vig:15};
+function qNum(){const d=new Date(),p=n=>String(n).padStart(2,'0');return 'FQ-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+String(d.getHours()*60+d.getMinutes()).padStart(4,'0')}
+function openQuote(id){Q.num=qNum();if(id&&id!==S[S.mode].model){S[S.mode].model=id;applyModel(S[S.mode]);buildForm()}closeM();renderQuote();openM('mQuote')}
+function renderQuote(){const mode=S.mode,s=S[mode],P=mode==='productor',m=md(s.model),ivaX=Q.iva==='add'?.16:0;
+ const R0=calc(mode),R=ivaX?calc(mode,null,null,{extraInv:R0.inv*ivaX}):R0,L=R.L,d=new Date(),hoy=d.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),vence=new Date(d.getTime()+Q.vig*864e5).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+ const items=[[`Dron DJI Agras ${m.id}`,'Con control remoto, sistema de aspersión y cargador',1,s.price],[`Batería inteligente ${m.bn}`,`${num(s.cyc)} ciclos de vida estimados`,s.bat,s.batP],[`Generador ${m.gn}`,`Carga baterías en campo · ${num(s.genLh,1)} L/h`,1,s.gen]];
+ if(s.plat)items.push(['Plataforma o remolque','',1,s.plat]);if(s.train)items.push(['Capacitación','',1,s.train]);if(s.lic)items.push(['Licencia y registro','',1,s.lic]);
+ const sum=items.reduce((a,i)=>a+i[2]*i[3],0),base=Q.iva==='add'?sum:sum/1.16,iva=Q.iva==='add'?sum*.16:sum-base,total=base+iva;
+ const r1=resale(s,R0,1),r5=resale(s,R0,s.vida),line=(a,b,c='')=>`<tr class="${c}"><td>${a}</td><td>${b}</td></tr>`;
+ let amort='';if(s.fin){let bal=L.monto;const r=s.tasaC/1200,rs=[];for(let k=1;k<=L.meses;k++){const i=bal*r,c=L.cuota-i;bal=Math.max(0,bal-c);rs.push(`<tr><td>${k}</td><td>${fm(L.cuota)}</td><td>${fm(i)}</td><td>${fm(c)}</td><td>${fm(bal)}</td></tr>`)}
+  amort=`<h4>Tabla de pagos del crédito</h4><table class="qt am"><thead><tr><th>Mes</th><th>Pago</th><th>Interés</th><th>Capital</th><th>Saldo</th></tr></thead><tbody>${rs.join('')}</tbody></table>`}
+ const roi=P?[['Superficie',`${num(s.ha)} ha · ${s.apps} aplicaciones por ciclo · ${s.ciclos} ${s.ciclos===1?'ciclo':'ciclos'} al año`],['Hectáreas aplicadas al año',num(R.haAno)+' ha'],['Hoy te cuesta aplicar 1 ha',fm(s.hoy)],['Con el dron te cuesta',fm(R.caja)+' por ha'],['Ahorro al aplicar, al año',fm(R.apl)],...(s.ben?[[`Ahorro en agroquímicos y cosecha (${esc(s.crop.toLowerCase())})`,fm(R.extraAno)+' al año']]:[]),['Te queda al año',fm(R.flujo)]]
+  :[['Hectáreas por día',`${num(R.haDia,1)} ha (${num(s.haH,1)} ha/h × ${num(s.hrs,1)} h)`],['Tarifa',fm(s.cobro)+' por ha'],['Ingreso por día',fm(R.ingDia)],['Gastos por día',fm(R.opDia)],['Te queda por día',fm(R.ganDia)],['Te queda por semana',fm(R.ganSem)+` (${s.diasSem} días)`],['Te queda al año',fm(R.flujo)+` (${num(R.diasAno)} días de trabajo)`]];
+ const pay=isFinite(R.payYears)?(P?ym(R.payYears*12):`${num(Math.ceil(R.payDias))} días de trabajo`):'no se paga con estos datos';
+ const CW=cashWeeks(mode,R,s,Math.max(5,s.vida)),cal=!P&&CW.full?ym(CW.full*12/52)+' desde la compra':P&&isFinite(R.payYears)?ym(R.payYears*12)+' desde la compra':'';
+ qDoc.innerHTML=`<header class="qh"><img src="${LOGO.l}" alt="FAMAQ"><div><b>Cotización ${Q.num||qNum()}</b><span>${hoy}</span><span>Vigente hasta el ${vence}</span></div></header>
+ <section class="qc"><div><span>Cliente</span><b>${esc(Q.cli)||'—'}</b></div><div><span>Rancho o empresa</span><b>${esc(Q.ran)||'—'}</b></div><div><span>Teléfono</span><b>${esc(Q.tel)||'—'}</b></div><div><span>Asesor FAMAQ</span><b>${esc(Q.ase)||'—'}</b></div><div><span>Uso</span><b>${P?'Cultivos propios':'Servicio de fumigación'}</b></div></section>
+ <section class="qe"><img src="${IMG[m.id]||''}" alt="DJI Agras ${m.id}"><div><h3>DJI Agras ${m.id}</h3><ul><li>Tanque de aspersión: ${m.tank} L</li><li>Esparcido: ${m.spread}</li><li>Ancho de aplicación: ${m.width}</li><li>Flujo máximo: ${m.flow}</li><li>Batería: ${m.bn} · Generador: ${m.gn}</li></ul></div></section>
+ <h4>Desglose del precio</h4><table class="qt"><thead><tr><th>Concepto</th><th>Cant.</th><th>Precio unitario</th><th>Importe</th></tr></thead><tbody>${items.map(([a,b,q,u])=>`<tr><td>${a}${b?`<small>${b}</small>`:''}</td><td>${q}</td><td>${fm(Q.iva==='add'?u:u/1.16)}</td><td>${fm(q*(Q.iva==='add'?u:u/1.16))}</td></tr>`).join('')}</tbody>
+ <tfoot><tr><td colspan="3">Subtotal</td><td>${fm(base)}</td></tr><tr><td colspan="3">IVA 16%</td><td>${fm(iva)}</td></tr><tr class="tt"><td colspan="3">Total</td><td>${fm(total)}</td></tr></tfoot></table>
+ <h4>Forma de pago</h4><table class="qt kv"><tbody>${s.fin?line('Enganche',`${num(s.eng)}% · ${fm(L.eng)}`)+line('Monto del crédito',fm(L.monto))+line('Tasa de interés anual',num(s.tasaC,1)+'%')+line('Plazo',num(L.meses)+' meses')+line('Pago mensual',fm(L.cuota),'hl')+line('Intereses del crédito',fm(L.int))+line('Total que pagas por el equipo',fm(L.total),'tt'):line('Pago de contado',fm(total),'tt')}</tbody></table>
+ ${amort}
+ <h4>Retorno de tu inversión</h4><table class="qt kv"><tbody>${roi.map(([a,b])=>line(a,b)).join('')}${line('El equipo se paga en',pay+(cal&&!P?` · ${cal}`:''),'tt')}</tbody></table>
+ <h4>Valor del equipo</h4><table class="qt kv"><tbody>${line('Si lo vendes después de 1 año',`${fm(r1.total)} (${num(r1.total/(s.price+s.gen+s.bat*s.batP)*100)}% de lo que pagaste)`)}${line(`Al terminar su vida útil (${s.vida} años)`,fm(r5.total))}</tbody></table>
+ <h4>Supuestos del cálculo</h4><p class="qs2">${P?`${num(s.lha)} L/ha de agua con dron, ${num(R.haDia,1)} ha por día de vuelo, gasolina a ${fm(s.fuelP)}/L, mantenimiento y seguro de ${fm(s.rm+s.seg)} al año.`:`${num(s.lha)} L/ha de agua, comisión de piloto y ayudante de ${fm(s.comi)}/ha, viáticos de ${fm(s.viat)} y camioneta de ${fm(s.truck)} por día, gasolina a ${fm(s.fuelP)}/L, mantenimiento y seguro de ${fm(s.rm+s.seg)} al año.`} Baterías de ${num(s.cyc)} ciclos; el equipo trae ${s.bat}, que alcanzan para unas ${num(R.vidaHa)} ha.</p>
+ <p class="qs2 fine">Precios de lista FAMAQ, julio 2026, en pesos mexicanos, sujetos a cambio sin previo aviso. El retorno es una estimación con los datos de esta cotización y no es una garantía de resultados: depende del cultivo, el clima, la operación y los precios. Crédito sujeto a aprobación de la financiera.</p>
+ <div class="sig"><div>Asesor FAMAQ</div><div>Cliente</div></div>`}
+
 
 const CASES=[
  {t:'Cebolla blanca',where:'Agrícola MARLO, Manuel Doblado, Guanajuato',when:'Septiembre a diciembre de 2025 · Agras T70P',
@@ -1521,6 +1641,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,tr[data-p
  if(d.rks){RK.sort=d.rks;renderRank();return}
  if(d.open){if(d.open==='mRank')renderRank();if(d.open==='mRec')renderRec();openM(d.open);return}
  if(d.fin!=null){S[S.mode].fin=d.fin==='1';buildForm();return}
+ if(d.dep){recDep=!recDep;renderRec();return}
+ if(d.explain){const e=document.getElementById(d.explain);if(e)e.hidden=!e.hidden;return}
+ if(d.quote!=null){openQuote(d.quote||null);return}
+ if(t.id==='qPrint'){window.print();return}
  if(d.spec){openSpec(d.spec);return}
  if(d.use){S[S.mode].model=d.use;applyModel(S[S.mode]);closeM();buildForm();return}
 
@@ -1541,7 +1665,7 @@ rkGrp.addEventListener('change',()=>{RK.grp=rkGrp.value;renderRank()});rkN.addEv
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeM()}));
 addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 function sync(k){const f=F[k],v=k==='rate'?S.rate:S[S.mode][k],sh=+(f.money?cur(v):v).toFixed(2);document.querySelectorAll(`[data-k="${k}"]`).forEach(i=>{if(i!==document.activeElement)i.value=sh})}
-document.addEventListener('input',e=>{const el=e.target,d=el.dataset||{};
+document.addEventListener('input',e=>{const el=e.target,d=el.dataset||{};if(d.q){Q[d.q]=d.q==='vig'?+el.value:el.value;renderQuote();return}
  if(d.k){setVal(d.k,el.value);sync(d.k);render()}
  else if(el.id==='cropQ'||el.id==='cropQ2'){if(setCrop(el.value)){if(el.id==='cropQ'){renderCrop();el.blur()}buildForm()}}
 });
